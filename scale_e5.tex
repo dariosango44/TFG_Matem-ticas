@@ -1,0 +1,71 @@
+\documentclass[border=10p]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{tikz}
+\usepackage[x11names]{xcolor}
+
+
+\begin{document}
+    \begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=2.5, font=\small]
+            % --- PARÁMETROS ---
+            \def\r{1.5} % Radio del círculo
+        
+            % --- DIBUJO BASE ---
+            \draw[gray!60] (0,0) circle (\r);
+            \fill[black] (0,0) circle (0.8pt);
+
+             % --- DIBUJO DE ARCOS COLOREADOS (VERSIÓN CORREGIDA) ---
+            % Usamos la fórmula para los ángulos y los colores definidos arriba
+            % Arco x0 -> x1 (Paso Medio)
+            \draw[yellow, line width=2pt] (90 - 360*0:\r) arc (90 - 360*0 : 90 - 360*0.1548454 : \r);
+            % Arco x1 -> x2 (Paso Largo)
+            \draw[orange, line width=2pt] (90 - 360*0.1548454:\r) arc (90 - 360*0.1548454 : 90 - 360*0.4365636 : \r);
+            % Arco x2 -> x3 (Paso Largo)
+            \draw[orange, line width=2pt] (90 - 360*0.4365636:\r) arc (90 - 360*0.4365636 : 90 - 360*0.7182818 : \r);
+            % Arco x3 -> x4 (Paso Medio)
+            \draw[yellow, line width=2pt] (90 - 360*0.7182818:\r) arc (90 - 360*0.7182818 : 90 - 360*0.8731272 : \r);
+            % Arco x4 -> x0 (Paso Corto)
+            \draw[black, line width=2pt] (90 - 360*0.8731272:\r) arc (90 - 360*0.8731272 : 90 - 360*1 : \r);
+        
+            % --- 1. DEFINIR COORDENADAS (las mismas que usas para los arcos) ---
+            \coordinate (X0) at (90 - 360*0:\r);
+            \coordinate (X1) at (90 - 360*0.1548454:\r);
+            \coordinate (X2) at (90 - 360*0.4365636:\r);
+            \coordinate (X3) at (90 - 360*0.7182818:\r);
+            \coordinate (X4) at (90 - 360*0.8731272:\r);
+            % Mapeo k -> i para el polígono de generación:
+            % k=0 -> x0, k=1 -> x3, k=2 -> x2, k=3 -> x1, k=4 -> x4
+            
+            % --- 2. DIBUJAR LOS DOS POLÍGONOS ---
+
+            % A. POLÍGONO DE PASOS (une x0 -> x1 -> x2...)
+            % Es un pentágono irregular, ya que los pasos son de 3 tamaños.
+            \draw[orange!80!black, thick, dashed] 
+                (X0) -- (X1) -- (X2) -- (X3) -- (X4) -- cycle;
+            \fill[orange, fill opacity=0.3]
+                (X0) -- (X1) -- (X2) -- (X3) -- (X4) -- cycle;
+        
+            % B. POLÍGONO DE GENERACIÓN (une k=0 -> k=1 -> k=2...)
+            % Es decir, une x0 -> x3 -> x2 -> x1 -> x4 -> x0
+            % Esta es una ESTRELLA IRREGULAR, prueba de que la escala no es bien formada.
+            \draw[purple!50!red, thick]
+                (X0) -- (X3) -- (X2) -- (X1) -- (X4) -- cycle;
+            \fill[purple!50!red, fill opacity=0.5]
+                (X0) -- (X3) -- (X2) -- (X1) -- (X4) -- cycle;
+                
+            % --- 3. DIBUJAR PUNTOS Y ETIQUETAS ---
+            % Los dibujamos al final para que queden por encima de los polígonos
+            \fill[blue] (X0) circle (1.5pt) node[anchor=south east] {$x_0$};
+            \fill[blue] (X1) circle (1.5pt) node[anchor=west] {$x_1$};
+            \fill[blue] (X2) circle (1.5pt) node[anchor=north] {$x_2$};
+            \fill[blue] (X3) circle (1.5pt) node[anchor=east] {$x_3$};
+            \fill[blue] (X4) circle (1.5pt) node[anchor=south] {$x_4$};
+
+        \end{tikzpicture}
+        \caption{Representación dual de $\Gamma(e,5)$.}
+        \label{fig:scale_e5}
+    \end{figure}
+
+\end{document}

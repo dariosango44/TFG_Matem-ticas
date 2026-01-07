@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, angles, quotes} % Librerías para flechas y ángulos
+
+\begin{document}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+    % --- Definiciones ---
+    \def\r{3} % El radio del círculo
+
+    % --- Coordenadas (definidas manualmente para que no sea regular) ---
+    % Sintaxis: (ángulo : radio)
+    \coordinate (O)  at (0,0);     % Centro
+    \coordinate (P0) at (90:\r);    % Punto superior
+    \coordinate (P1) at (-20:\r);   
+    \coordinate (P2) at (225:\r);  
+    \coordinate (P3) at (25:\r);  
+    \coordinate (P4) at (-100:\r);  
+    
+    % --- Dibujo del círculo y el arco ---
+    \draw (O) circle (\r); % Círculo principal
+    \draw[violet, thick] (P0) arc (90:225:\r); % Arco azul entre los dos primeros puntos
+
+    % --- Líneas del Polígono ---
+
+    \draw[lime!60!black, dashed] (P0) -- (P1) -- (P4) -- (P2) -- (P3) -- cycle;
+    
+    % --- Líneas destacadas para el ángulo ---
+    \draw[orange!90!black, thick] (O) -- (P0); % Radio al primer punto
+    \draw[orange!90!black, thick] (O) -- (P2); % Radio al segundo punto
+    \draw[red, thick] (P0) -- (P2); % Cuerda roja que los une
+    
+    % --- Ángulo en el centro ---
+    \pic[draw=orange!90!black, % borde del ángulo naranja fuerte
+        fill=yellow!60,        % relleno naranja más suave
+        angle radius=0.65cm,
+        angle eccentricity=1.3, % ajusta posición de la etiqueta
+        -{Stealth}] 
+        {angle = P0--O--P2};
+     \node[font=\scriptsize,orange!60!black] at (165:0.35cm) {$2\pi\theta$};
+
+    % --- Puntos ---
+    \fill[violet!60!black] (O) circle (2.5pt);
+    \fill[violet!60!black] (P0) circle (2.5pt);
+    \fill[lime!80!black] (P1) circle (2.5pt);
+    \fill[violet!60!black] (P2) circle (2.5pt);
+    \fill[lime!80!black] (P3) circle (2.5pt);
+    \fill[lime!80!black] (P4) circle (2.5pt);
+    \fill[orange, fill opacity=0.2]
+        (O) -- (P0) -- (P2) -- cycle;
+    \fill[lime, fill opacity=0.2]
+       (P0) -- (P1) -- (P4) -- (P2) -- (P3) -- cycle;
+
+\end{tikzpicture}
+\caption{La escala generada por $\theta$ se reproduce en la circunferencia como un polígono estrellado cuyos arcos tienen una amplitud $2\pi\theta$.}
+\label{fig:escala_circulo_irregular}
+\end{figure}
+
+\end{document}

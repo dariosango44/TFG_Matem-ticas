@@ -1,0 +1,151 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    % Define the shape of the grid
+    % x moves right, y moves up-right (60 degrees approx)
+    x={(1.6cm,0cm)}, 
+    y={(0.8cm,1.3cm)}, 
+    scale=1.2,
+    % Style for the note nodes
+    note/.style={
+        circle, 
+        fill=white, 
+        draw=none, 
+        inner sep=1.5pt, 
+        font=\bfseries\ttfamily
+    },
+    % Style for the connecting lines
+    gridline/.style={
+        line width=2pt, 
+        black
+    },
+    % Style for the transformation arrows (P, L, R)
+    transarrow/.style={
+        ->, 
+        >={Latex[length=3mm, width=2mm]}, 
+        line width=2pt, 
+        black
+    }
+]
+
+  
+    % --- 1. Draw the Grid Lines ---
+    
+    % 1A. Horizontal Lines (Left to Right)
+    \foreach \x/\y in {
+        % Row 2 (Top)
+        -2/2, -1/2, 0/2, 1/2,
+        % Row 1
+        -2/1, -1/1, 0/1, 1/1, 2/1,
+        % Row 0
+        -2/0, -1/0, 0/0, 1/0, 2/0,
+        % Row -1
+        -1/-1, 0/-1, 1/-1, 2/-1, 3/-1,
+        % Row -2 (Bottom)
+        -0/-2, 1/-2, 2/-2, 3/-2
+    } {
+        \draw[gridline] (\x,\y) -- ++(1,0);
+    }
+    
+    % 1B. Diagonals (Up-Right) /
+    % Logic: Draw from (x,y) to (x, y+1)
+    \foreach \x/\y in {
+        % From Row 1 to Row 2
+        -2/1, -1/1, 0/1, 1/1, 2/1,
+        % From Row 0 to Row 1
+        -2/0, -1/0, 0/0, 1/0, 2/0, 3/0,
+        % From Row -1 to Row 0
+        -1/-1, 0/-1, 1/-1, 2/-1,3/-1,
+        % From Row -2 to Row -1
+        0/-2, 1/-2, 2/-2, 3/-2,4/-2
+    } {
+        \draw[gridline] (\x,\y) -- ++(0,1);
+    }
+    
+    % 1C. Diagonals (Up-Left) \
+    % Logic: Draw from (x,y) to (x-1, y+1)
+    \foreach \x/\y in {
+        % From Row 1 to Row 2
+        0/1, 1/1, 2/1, 3/1, -1/1,
+        % From Row 0 to Row 1
+        -1/0, 0/0, 1/0, 2/0, 3/0,
+        % From Row -1 to Row 0
+        -1/-1, 0/-1, 1/-1, 2/-1, 3/-1,4/-1,
+        % From Row -2 to Row -1
+        0/-2, 1/-2, 2/-2, 3/-2,4/-2
+    } {
+        \draw[gridline] (\x,\y) -- ++(-1,1);
+    }
+    % --- 2. Place the Note Labels ---
+    
+    % Row 2 (Top)
+    \node[note] at (-2,2) {fa$\sharp$};
+    \node[note] at (-1,2)  {do$\sharp$};
+    \node[note] at (0,2)  {sol$\sharp$};
+    \node[note] at (1,2)  {re$\sharp$};
+    \node[note] at (2,2)  {la$\sharp$};
+    
+    % Row 1
+    \node[note] at (-2,1) {re};
+    \node[note] at (-1,1) {la};
+    \node[note] at (0,1)  {mi};
+    \node[note] at (1,1)  {si};
+    \node[note] at (2,1)  {fa$\sharp$};
+    \node[note] at (3,1)  {do$\sharp$};
+    
+    % Row 0 (Middle)
+    \node[note] at (-2,0) {si$\flat$};
+    \node[note] at (-1,0) {fa};
+    \node[note] at (0,0)  {do};
+    \node[note] at (1,0)  {sol};
+    \node[note] at (2,0)  {re};
+    \node[note] at (3,0)  {la};
+    
+    % Row -1
+    \node[note] at (-1,-1) {re$\flat$};
+    \node[note] at (0,-1) {la$\flat$};
+    \node[note] at (1,-1)  {mi$\flat$};
+    \node[note] at (2,-1)  {si$\flat$};
+    \node[note] at (3,-1)  {fa};
+    \node[note] at (4,-1)  {do};
+    
+    % Row -2 (Bottom)
+    \node[note] at (0,-2) {fa$\flat$};
+    \node[note] at (1,-2)  {do$\flat$};
+    \node[note] at (2,-2)  {sol$\flat$};
+    \node[note] at (3,-2)  {re$\flat$};
+    \node[note] at (4,-2)  {la$\flat$};
+
+    % --- 3. Center Dot ---
+    \coordinate (Center) at (0.663, -0.333);
+    \fill[black] (Center) circle (3pt);
+
+    % ARROW 1: UP
+    \draw[transarrow] (Center) -- ++(0cm, 0.8cm) node[above] {$\mathcal{P}$};
+
+    % ARROW 2: DOWN-LEFT
+    \draw[transarrow] (Center) -- ++(-0.7cm, -0.5cm) node[left] {$\mathcal{L}$};
+    
+    % ARROW 3: DOWN-RIGHT
+    \draw[transarrow] (Center) -- ++(0.7cm, -0.5cm) node[right] {$\mathcal{R}$};
+
+     % --- 4. Center Dot II ---
+    \coordinate (Center2) at (2.33, 0.333);
+    \fill[black] (Center2) circle (3pt);
+
+    % ARROW 1: down
+    \draw[transarrow] (Center2) -- ++(0cm, -0.8cm) node[below] {$\mathcal{P}$};
+
+    % ARROW 2: up-LEFT
+    \draw[transarrow] (Center2) -- ++(-0.7cm, 0.5cm) node[left] {$\mathcal{L}$};
+    
+    % ARROW 3: up-RIGHT
+    \draw[transarrow] (Center2) -- ++(0.7cm, 0.5cm) node[right] {$\mathcal{R}$};
+    
+\end{tikzpicture}
+
+\end{document}

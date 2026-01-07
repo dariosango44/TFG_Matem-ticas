@@ -1,0 +1,81 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing} % Para la línea en zigzag
+
+\begin{document}
+
+\begin{tikzpicture}[
+    font=\Large, % Tamaño de la fuente para las notas
+    % Estilo para las flechas normales
+    arrow_style/.style={
+        -latex, % Tipo de punta de flecha
+        thick,  % Grosor de la línea
+        bend left=10 % Curvatura de la flecha
+    },
+    arrow_style1/.style={
+        -latex, % Tipo de punta de flecha
+        thick,  % Grosor de la línea
+        bend left=-10 % Curvatura de la flecha
+    },
+    % Estilo para la flecha del lobo
+    wolf_arrow_style/.style={
+        -latex,
+        thick,
+        red,
+        decorate,
+        decoration={
+            zigzag,
+            segment length=5pt, % Longitud de cada zig
+            amplitude=5pt,    % Altura de cada zag
+            post=lineto,        % Deja un segmento recto al final para la flecha
+            post length=2pt     % Longitud de ese segmento recto
+        },
+        bend left=10
+    }
+]
+
+% --- 1. Definir la posición de las notas ---
+% Usamos coordenadas polares (ángulo:distancia) para colocarlas en círculo
+\node (do)      at (90:3.5)  {Do};
+\node (tres_mitjos) at (105:4) {3/2};
+\node (fa)       at (120:3.5) {Fa};
+\node (tres_mitjos) at (80:4) {3/2};
+\node (siflat)       at (150:3.5) {Si$\flat$};
+\node (miflat)       at (180:3.5) {Mi$\flat$};
+\node (solsharp)       at (210:3.5) {Sol$\sharp$};
+\node (dosharp)  at (240:3.5) {Do$\sharp$};
+\node (fasharp)  at (270:3.5) {Fa$\sharp$};
+\node (si) at (300:3.5) {Si};
+\node (mi)   at (330:3.5) {Mi};
+\node (la)   at (0:3.5)   {La};
+\node (re)       at (30:3.5)  {Re};
+\node (sol)       at (60:3.5)  {Sol};
+
+% --- 2. Dibujar las flechas ---
+% Quintas ascendentes (en el sentido de las agujas del reloj en el círculo de quintas)
+% La imagen las muestra en sentido antihorario, así que las dibujamos así
+% Lado "sostenido" (sharp side)
+\draw[arrow_style] (do) to (sol);
+\draw[arrow_style] (sol) to (re);
+\draw[arrow_style] (re) to (la);
+\draw[arrow_style] (la) to (mi);
+\draw[arrow_style] (mi) to (si);
+\draw[arrow_style] (si) to (fasharp);
+\draw[arrow_style] (fasharp) to (dosharp);
+\draw[arrow_style] (dosharp) to (solsharp);
+
+% Quintas descendentes (o cuartas)
+% Lado "bemol" (flat side)
+\draw[arrow_style1] (do) to (fa);
+\draw[arrow_style1] (fa) to (siflat);
+\draw[arrow_style1] (siflat) to (miflat);
+
+% --- 3. Dibujar la quinta del lobo ---
+\draw[wolf_arrow_style] (solsharp) to (miflat);
+
+% --- 4. Añadir las etiquetas de texto ---
+\node[align=left, font=\Large] at (90:4.8) {Quintas perfectas, $\frac{3}{2}$};
+
+\end{tikzpicture}
+
+\end{document}

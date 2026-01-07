@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+    \def\n{16}
+    \def\radius{2}
+    % Círcle
+    \draw (0,0) circle (\radius);
+    
+    % Punts
+    \foreach \i in {0,...,15} {
+        \coordinate (p\i) at (90-\i*360/\n:\radius);
+        \fill[gray] (p\i) circle (1.5pt);
+        \node[scale=0.7, label={90-\i*360/\n:\i}] at (p\i) {};
+    }
+
+    % Ritme 
+    \foreach \x/\name in {0/v0, 3/v1, 5/v2, 7/v3, 10/v4, 12/v5, 14/v6} {
+        \coordinate (\name) at (p\x);
+    }
+
+    \fill[gray!50,opacity=0.7] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--cycle;
+    \draw[thick] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--cycle;
+
+    \foreach \v in {v0,v1,v2,v3,v4,v5,v6} {
+        \fill[black] (\v) circle (2.5pt);
+    }
+    \end{tikzpicture}
+    
+    \caption{Samba}
+    \label{fig:Samba}
+\end{figure}
+
+
+\end{document}

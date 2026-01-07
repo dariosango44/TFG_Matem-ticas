@@ -1,0 +1,67 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=3.5]
+    % --- PARÁMETROS DE LA ESCALA ---
+    \def\r{1.5}        % Radio del círculo
+
+    % --- DIBUJO BASE ---
+    \draw[gray!60] (0,0) circle (\r);
+    \fill[black] (0,0) circle (0.8pt); % Corregido de bp a pt
+
+    % --- 1. DEFINIR COORDENADAS DE CADA NOTA (A CAPÓN) ---
+    % Calculadas manualmente: Ángulo = 90 - (índice * 30)
+    \coordinate (X0) at (90: \r);   % DO
+    \coordinate (X1) at (60: \r);   % DO#
+    \coordinate (X2) at (30: \r);   % RE
+    \coordinate (X3) at (0: \r);    % RE#
+    \coordinate (X4) at (-30: \r);  % MI
+    \coordinate (X5) at (-60: \r);  % FA
+    \coordinate (X6) at (-90: \r);  % FA#
+    \coordinate (X7) at (-120: \r); % SOL
+    \coordinate (X8) at (-150: \r); % SOL#
+    \coordinate (X9) at (-180: \r); % LA
+    \coordinate (X10) at (-210: \r);% LA#
+    \coordinate (X11) at (-240: \r);% SI
+
+    % --- 3. DIBUJAR LOS POLÍGONOS (A CAPÓN) ---
+    % Como el orden de generación y el de pasos coinciden, ambos son el mismo dodecágono.
+
+    % A. POLÍGONO DE PASOS (naranja, discontinuo)
+    \draw[orange!80!black, thick, dashed] 
+        (X0) -- (X1) -- (X2) -- (X3) -- (X4) -- (X5) -- (X6) -- (X7) -- (X8) -- (X9) -- (X10) -- (X11) -- cycle;
+
+    % B. POLÍGONO DE GENERACIÓN (morado, sólido y relleno)
+    \draw[purple!80!black, thick] 
+        (X0) -- (X1) -- (X2) -- (X3) -- (X4) -- (X5) -- (X6) -- (X7) -- (X8) -- (X9) -- (X10) -- (X11) -- cycle;
+    \fill[orange, fill opacity=0.8] 
+        (X0) -- (X1) -- (X2) -- (X3) -- (X4) -- (X5) -- (X6) -- (X7) -- (X8) -- (X9) -- (X10) -- (X11) -- cycle;
+
+    % --- 2. DIBUJAR PUNTOS Y ETIQUETAS (A CAPÓN) ---
+    % Colocamos un punto y una etiqueta en cada coordenada
+    \fill[blue] (X0) circle (1.5pt); \node[font=\small] at (90:\r+1.65cm) {\texttt{do}};
+    \fill[blue] (X1) circle (1.5pt); \node[font=\small] at (60:\r+1.65cm) {\texttt{do\#}};
+    \fill[blue] (X2) circle (1.5pt); \node[font=\small] at (30:\r+1.65cm) {\texttt{re}};
+    \fill[blue] (X3) circle (1.5pt); \node[font=\small] at (0:\r+1.65cm) {\texttt{re\#}};
+    \fill[blue] (X4) circle (1.5pt); \node[font=\small] at (-30:\r+1.65cm) {\texttt{mi}};
+    \fill[blue] (X5) circle (1.5pt); \node[font=\small] at (-60:\r+1.65cm) {\texttt{fa}};
+    \fill[blue] (X6) circle (1.5pt); \node[font=\small] at (-90:\r+1.65cm) {\texttt{fa\#}};
+    \fill[blue] (X7) circle (1.5pt); \node[font=\small] at (-120:\r+1.65cm) {\texttt{sol}};
+    \fill[blue] (X8) circle (1.5pt); \node[font=\small] at (-150:\r+1.65cm) {\texttt{sol\#}};
+    \fill[blue] (X9) circle (1.5pt); \node[font=\small] at (-180:\r+1.65cm) {\texttt{la}};
+    \fill[blue] (X10) circle (1.5pt); \node[font=\small] at (-210:\r+1.65cm) {\texttt{la\#}};
+    \fill[blue] (X11) circle (1.5pt); \node[font=\small] at (-240:\r+1.65cm) {\texttt{si}};
+        
+\end{tikzpicture}
+\caption{Representación dual de la escala cromática $\Gamma(1/12, 12)$. El orden de generación y el orden de altura coinciden, por lo que el polígono de generación (morado) y el de pasos (naranja) se superponen formando un dodecágono regular. Es un caso degenerado de escala bien formada con un solo tamaño de paso.}
+\label{fig:chromatic_scale}
+\end{figure}
+
+\end{document}

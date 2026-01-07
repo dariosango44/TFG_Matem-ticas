@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{tikz}
+\usepackage{biblatex}
+\usetikzlibrary{arrows.meta, angles, quotes}
+
+\begin{document}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=2.5] % Aumenté un poco la escala para más claridad
+
+    % Radio del círculo
+    \def\r{1.5}
+    \colorlet{longArcColor}{blue!100}
+    \colorlet{shortArcColor}{red!100}
+
+    % Círculo base
+    \draw[gray!60] (0,0) circle (\r);
+    \fill[black] (0,0) circle (0.8pt);
+
+    % --- Coordenadas de los puntos para Gamma(sqrt(3),7) ---
+
+    % Notas sin orden: x_0 -- x_5 -- x_3 -- x_1 -- x_6 -- x_4 -- x_2
+    
+    % Notas ordenadas: x_i = {k*sqrt(3)}
+    % x_0 = 0 --> DO
+    % x_1 = 0.19615 --> +-
+    % x_2 = 0.39230 --> +-
+    % x_3 = 0.46410 --> +-
+    % x_4 = 0.66025 --> +-
+    % x_5 = 0.73205 --> +-
+    % x_6 = 0.92820 --> +-
+    
+    % Ángulos calculados como: angulo = 90 - 360 * x_i (para sentido horario)
+    % ang_0 = 90 - 360*0       = 90°
+    % ang_1 = 90 - 360*0.19615 = 19.38°
+    % ang_2 = 90 - 360*0.39230 = -51.23°
+    % ang_3 = 90 - 360*0.46410 = -77.08°
+    % ang_4 = 90 - 360*0.66025 = -147.69°
+    % ang_5 = 90 - 360*0.73205 = -173.54°
+    % ang_6 = 90 - 360*0.92820 = -244.15°
+
+    % --- DIBUJO DE LOS ARCOS EN LA CIRCUNFERENCIA ---
+    % Se dibujan primero para que los puntos y polígonos queden encima.
+    % Basado en la tabla: L, L, S, L, S, L, S
+    
+    % Arco P0 -> P1 (Largo)
+    \draw[longArcColor, line width=2pt] (90:\r) arc (90:19.38:\r);
+    % Arco P1 -> P2 (Largo)
+    \draw[longArcColor, line width=2pt] (19.38:\r) arc (19.38:-51.23:\r);
+    % Arco P2 -> P3 (Corto)
+    \draw[shortArcColor, line width=2pt] (-51.23:\r) arc (-51.23:-77.08:\r);
+    % Arco P3 -> P4 (Largo)
+    \draw[longArcColor, line width=2pt] (-77.08:\r) arc (-77.08:-147.69:\r);
+    % Arco P4 -> P5 (Corto)
+    \draw[shortArcColor, line width=2pt] (-147.69:\r) arc (-147.69:-173.54:\r);
+    % Arco P5 -> P6 (Largo)
+    \draw[longArcColor, line width=2pt] (-173.54:\r) arc (-173.54:-244.15:\r);
+    % Arco P6 -> P0 (Corto) - Nota: usamos 90-360=-270 para que el arco vaya en la dirección correcta
+    \draw[shortArcColor, line width=3pt] (-244.15:\r) arc (-244.15:-270:\r);
+
+
+    % --- Coordenadas de las notas ORDENADAS POR ALTURA (x_0 a x_6) ---
+    \coordinate (P0) at (90:\r);
+    \coordinate (P1) at (19.38:\r);
+    \coordinate (P2) at (-51.23:\r);
+    \coordinate (P3) at (-77.08:\r);
+    \coordinate (P4) at (-147.69:\r);
+    \coordinate (P5) at (-173.54:\r);
+    \coordinate (P6) at (-244.15:\r);
+
+     % --- Coordenadas de las notas en ORDEN DE GENERACIÓN (k=0 a k=6) ---
+    \coordinate (G0) at (90 - 360*0:\r);         % k=0 -> x_0
+    \coordinate (G1) at (90 - 360*0.73205:\r);    % k=1 -> x_5
+    \coordinate (G2) at (90 - 360*0.46410:\r);    % k=2 -> x_3
+    \coordinate (G3) at (90 - 360*0.19615:\r);    % k=3 -> x_1
+    \coordinate (G4) at (90 - 360*0.92820:\r);    % k=4 -> x_6
+    \coordinate (G5) at (90 - 360*0.66025:\r);    % k=5 -> x_4
+    \coordinate (G6) at (90 - 360*0.39230:\r);    % k=6 -> x_2
+    
+    % Dibujo de los puntos y sus etiquetas
+    \fill[blue] (P0) circle (1.5pt) node[anchor=south] {$x_0=0$};
+    \fill[blue] (P1) circle (1.5pt) node[anchor=west] {$x_1=0.1962$};
+    \fill[blue] (P2) circle (1.5pt) node[anchor=north west] {$x_2=0.3923$};
+    \fill[blue] (P3) circle (1.5pt) node[anchor=north] {$x_3=0.4641$};
+    \fill[blue] (P4) circle (1.5pt) node[anchor=north east] {$x_4=0.6603$};
+    \fill[blue] (P5) circle (1.5pt) node[anchor=east] {$x_5=0.7321$};
+    \fill[blue] (P6) circle (1.5pt) node[anchor=south east] {$x_6=0.9282$};
+
+    
+    % 1. Polígono ESCALAR (naranja, une x_0, x_1, x_2...)
+    \fill[orange, fill opacity=0.4]
+        (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- (P6) -- cycle;
+    \draw[orange!80!black, thick, dashed] 
+        (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- (P6) -- cycle;
+
+    % 2. Polígono de GENERACIÓN (morado, une k=0, k=1, k=2...) - LA ESTRELLA
+    \fill[purple, fill opacity=0.4]
+        (G0) -- (G1) -- (G2) -- (G3) -- (G4) -- (G5) -- (G6) -- cycle;
+    \draw[purple!80!black, thick] 
+        (G0) -- (G1) -- (G2) -- (G3) -- (G4) -- (G5) -- (G6) -- cycle;
+        
+\end{tikzpicture}
+\caption{Representación circular de la escala $\Gamma(\sqrt{3},7)$.}
+\label{fig:escala_sqrt3_7_grafico}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=3]
+    % Radio y círculo base
+    \def\r{1.5}
+    \draw[gray!60] (0,0) circle (\r);
+    \fill[black] (0,0) circle (0.8pt);
+
+    % --- Coordenadas de las notas para Gamma(pi, 6) ---
+    % En este caso, el orden de generación (k) y el orden escalar (x_i) coinciden.
+    % x_0 = {0*pi} = 0
+    % x_1 = {1*pi} ≈ 0.1416
+    % x_2 = {2*pi} ≈ 0.2832
+    % x_3 = {3*pi} ≈ 0.4248
+    % x_4 = {4*pi} ≈ 0.5664
+    % x_5 = {5*pi} ≈ 0.7080
+
+    % Ángulos (90 - 360*x_i)
+    \coordinate (P0) at (90 - 360*0:\r);
+    \coordinate (P1) at (90 - 360*0.1416:\r);
+    \coordinate (P2) at (90 - 360*0.2832:\r);
+    \coordinate (P3) at (90 - 360*0.4248:\r);
+    \coordinate (P4) at (90 - 360*0.5664:\r);
+    \coordinate (P5) at (90 - 360*0.7080:\r);
+
+    % Dibujar Puntos y Etiquetas (mostrando que k_i = x_i)
+    \fill[blue] (P0) circle (1.5pt) node[anchor=south] {$x_0 (k=0)$};
+    \fill[blue] (P1) circle (1.5pt) node[anchor=south west] {$x_1 (k=1)$};
+    \fill[blue] (P2) circle (1.5pt) node[anchor=west] {$x_2 (k=2)$};
+    \fill[blue] (P3) circle (1.5pt) node[anchor=north west] {$x_3 (k=3)$};
+    \fill[blue] (P4) circle (1.5pt) node[anchor=north east] {$x_4 (k=4)$};
+    \fill[blue] (P5) circle (1.5pt) node[anchor=east] {$x_5 (k=5)$};
+
+    % --- Dibujar los dos polígonos (que se superponen) ---
+    
+    % 1. Polígono ESCALAR (naranja, discontinuo, une x_0, x_1, x_2...)
+    \draw[orange!80!black, thick, dashed] 
+        (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- cycle;
+
+    % 2. Polígono de GENERACIÓN (morado, sólido, une k=0, k=1, k=2...)
+    % Como k_i genera x_i, este polígono es idéntico al anterior.
+    \draw[purple!80!black, thick] 
+        (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- cycle;
+    \fill[purple, fill opacity=0.4]
+        (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- cycle;
+        
+\end{tikzpicture}
+\caption{Representación dual de $\Gamma(\pi,6)$. Debido a que el generador $\{\pi\}\approx 0.1416$ es pequeño, el orden de generación ($k$) y el orden de altura ($x_i$) coinciden. Como resultado, el polígono de generación (morado) y el polígono escalar (naranja) son idénticos y se superponen perfectamente, formando un hexágono simple en lugar de una estrella.}
+\label{fig:escala_pi6_dual}
+\end{figure}
+
+\end{document}

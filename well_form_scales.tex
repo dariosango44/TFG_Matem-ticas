@@ -1,0 +1,136 @@
+\documentclass[border=15pt]{standalone} % Cambiado a standalone para un mejor resultado
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{biblatex}
+
+\begin{document}
+
+%%% 1 SONIDO (Sin polígono) %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \node[font=\Large\bfseries] at (90:5.5cm) {FA};
+    \node[font=\large, yshift=-6cm] at (0,0) {Escala de 1 sonido};
+\end{tikzpicture}
+\hspace{1.5cm}
+
+%%% 2 SONIDOS (Sin polígono) %%%
+\begin{tikzpicture}
+    \draw (0,-5) -- (0,5);
+    \draw (0,0) circle [radius=5cm];
+    \node[font=\Large\bfseries] at (90:5.5cm) {FA};
+    \node[font=\Large\bfseries] at (-90:5.5cm) {DO};
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 2 sonidos};
+\end{tikzpicture}\\[1.5cm]
+\hspace{1.5cm}
+
+%%% 3 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \fill[red!70, fill opacity=0.5] (90:5cm) -- (-30:5cm) -- (210:5cm) -- cycle;
+    \draw[thick] (90:5cm) -- (-30:5cm) -- (210:5cm) -- cycle;
+    \node[font=\Large\bfseries] at (90:5.5cm) {FA};
+    \node[font=\Large\bfseries] at (-30:5.5cm) {DO};
+    \node[font=\Large\bfseries] at (210:5.5cm) {SOL};
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 3 sonidos};
+\end{tikzpicture}
+\hspace{1.5cm}
+
+%%% 4 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \fill[orange!70, fill opacity=0.5] (90:5cm) -- (270:5cm) -- (0:5cm) -- (180:5cm) --cycle;
+    \draw[thick] (90:5cm) -- (270:5cm) -- (0:5cm) -- (180:5cm) --cycle;
+    \node[font=\Large\bfseries] at (180:5.5cm) {RE};
+    \node[font=\Large\bfseries] at (90:5.5cm) {FA};
+    \node[font=\Large\bfseries] at (0:5.5cm) {DO};
+    \node[font=\Large\bfseries] at (270:5.5cm) {SOL};
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 4 sonidos};
+\end{tikzpicture}
+\hspace{1.5cm}
+
+%%% 5 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \fill[yellow!70, fill opacity=0.5] (90:5cm) -- (-126:5cm) -- (18:5cm) -- (-198:5cm) -- (-54:5cm) -- cycle;
+    \draw[thick] (90:5cm) -- (-126:5cm) -- (18:5cm) -- (-198:5cm) -- (-54:5cm) -- cycle;
+    \node[font=\Large\bfseries] at (90:5.5cm) {FA};
+    \node[font=\Large\bfseries] at (18:5.5cm) {DO};
+    \node[font=\Large\bfseries] at (-54:5.5cm) {SOL};
+    \node[font=\Large\bfseries] at (-126:5.5cm) {RE};
+    \node[font=\Large\bfseries] at (-198:5.5cm) {LA};
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 5 sonidos};
+\end{tikzpicture}
+
+
+%%% 6 SONIDOS %%%
+\begin{tikzpicture}
+\centering
+\fill[green!70, fill opacity=0.5] (90:5cm)--(-30:5cm)--(-150:5cm)--(30:5cm)--(-90:5cm)--(150:5cm)--cycle;
+\draw (0,0) circle [radius=5cm];
+\foreach \ang/\note in {90/FA, 30/DO, -30/SOL, -90/RE, -150/LA, 150/MI}
+\node[font=\Large\bfseries] at (\ang:5.5cm) {\note};
+\draw[thick] (90:5cm)--(-30:5cm)--(-150:5cm)--(30:5cm)--(-90:5cm)--(150:5cm)--cycle;
+\node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 6 sonidos};
+\end{tikzpicture}\\[1.5cm]
+
+%%% 7 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \foreach \ang/\note in {90/FA, 38/DO, -14/SOL, -66/RE, -118/LA, -170/MI, 142/SI}
+        \node[font=\Large\bfseries] at (\ang:5.5cm) {\note};
+    \fill[cyan!70, fill opacity=0.5] (90:5cm)--(-14:5cm)--(-118:5cm)--(142:5cm)--(38:5cm)--(-66:5cm)--(-170:5cm)--cycle;
+    \draw[thick] (90:5cm)--(-14:5cm)--(-118:5cm)--(142:5cm)--(38:5cm)--(-66:5cm)--(-170:5cm)--cycle;
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 7 sonidos};
+\end{tikzpicture}\\[1.5cm]
+
+%%% 8 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \foreach \ang/\note in {90/FA, 45/DO, 0/SOL, -45/RE, -90/LA, -135/MI, 180/SI, 135/FA$\sharp$}
+        \node[font=\Large\bfseries] at (\ang:5.5cm) {\note};
+    \fill[blue!70, fill opacity=0.5] (45:5cm)--(-45:5cm)--(-135:5cm)--(90:5cm)--(135:5cm)--(0:5cm)--(-90:5cm)--(180:5cm)--cycle;
+    \draw[thick] (45:5cm)--(-45:5cm)--(-135:5cm)--(90:5cm)--(135:5cm)--(0:5cm)--(-90:5cm)--(180:5cm)--cycle;
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 8 sonidos};
+\end{tikzpicture}\\[1.5cm]
+
+%%% 9 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \foreach \ang/\note in {90/FA, 50/DO, 10/SOL, -30/RE, -70/LA, -110/MI, -150/SI, 170/FA$\sharp$, 130/DO$\sharp$}
+        \node[font=\Large\bfseries] at (\ang:5.5cm) {\note};
+    \fill[red!90, fill opacity=0.75] (-30:5cm)--(-110:5cm)--(90:5cm)--(170:5cm)--(10:5cm)--(-70:5cm)--(-150:5cm)-- (50:5cm)--(130:5cm)--cycle;
+    \draw[thick] (-30:5cm)--(-110:5cm)--(90:5cm)--(170:5cm)--(10:5cm)--(-70:5cm)--(-150:5cm)-- (50:5cm)--(130:5cm)--cycle;
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 9 sonidos};
+\end{tikzpicture}\\[1.5cm]
+
+%%% 10 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \foreach \ang/\note in {90/FA, 54/DO, 18/SOL, -18/RE, -54/LA, -90/MI, -126/SI, -162/FA$\sharp$, 162/DO$\sharp$, 126/SOL$\sharp$}
+        \node[font=\Large\bfseries] at (\ang:5.5cm) {\note};
+    \fill[magenta!70, fill opacity=0.5]   (54:5cm)--(162:5cm)--(-18:5cm)--(-90:5cm)--(90:5cm)--(-162:5cm)--(18:5cm)--(126:5cm)--(-54:5cm)--(-126:5cm)--cycle;
+    \draw[thick]   (54:5cm)--(162:5cm)--(-18:5cm)--(-90:5cm)--(90:5cm)--(-162:5cm)--(18:5cm)--(126:5cm)--(-54:5cm)--(-126:5cm)--cycle;
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 10 sonidos};
+\end{tikzpicture}\\[1.5cm]
+
+%%% 11 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \foreach \ang/\note in {90/FA, 58/DO, 26/SOL, -6/RE, -38/LA, -70/MI, -102/SI, -134/FA$\sharp$, -166/DO$\sharp$, 162/SOL$\sharp$, 130/RE$\sharp$}
+        \node[font=\Large\bfseries] at (\ang:5.5cm) {\note};
+    \fill[teal!70, fill opacity=0.75] (58:5cm)--(-166:5cm)--(-6:5cm)--(130:5cm)--(-70:5cm)--(90:5cm)--(-134:5cm)--(26:5cm)--(162:5cm)--(-38:5cm)--(-102:5cm)--cycle;
+    \draw[thick] (58:5cm)--(-166:5cm)--(-6:5cm)--(130:5cm)--(-70:5cm)--(90:5cm)--(-134:5cm)--(26:5cm)--(162:5cm)--(-38:5cm)--(-102:5cm)--cycle;
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 11 sonidos};
+\end{tikzpicture}\\[1.5cm]
+
+%%% 12 SONIDOS %%%
+\begin{tikzpicture}
+    \draw (0,0) circle [radius=5cm];
+    \foreach \ang/\note in {90/FA, 60/DO, 30/SOL, 0/RE, -30/LA, -60/MI, -90/SI, -120/FA$\sharp$, -150/DO$\sharp$, 180/SOL$\sharp$, 150/RE$\sharp$, 120/LA$\sharp$}
+        \node[font=\Large\bfseries] at (\ang:5.5cm) {\note};
+    \fill[brown!70, fill opacity=0.5] (60:5cm)--(-150:5cm)--(0:5cm)--(150:5cm)--(-60:5cm)--(90:5cm)--(-120:5cm)--(30:5cm)--(180:5cm)--(-30:5cm)--(120:5cm)--(-90:5cm)--(60:5cm);
+    \draw[thick] (60:5cm)--(-150:5cm)--(0:5cm)--(150:5cm)--(-60:5cm)--(90:5cm)--(-120:5cm)--(30:5cm)--(180:5cm)--(-30:5cm)--(120:5cm)--(-90:5cm)--(60:5cm);
+    \node[font=\large, yshift=-6.5cm] at (0,0) {Escala de 12 sonidos};
+\end{tikzpicture}
+
+\end{document}

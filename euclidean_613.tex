@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+    \def\n{13}
+    \def\radius{2}
+    % Círcle
+    \draw (0,0) circle (\radius);
+    
+    % Punts
+    \foreach \i in {0,...,12} {
+        \coordinate (p\i) at (90-\i*360/\n:\radius);
+        \fill[gray] (p\i) circle (1.5pt);
+        \node[scale=0.7, label={90-\i*360/\n:\i}] at (p\i) {};
+    }
+
+    % Ritme 
+    \foreach \x/\name in {0/v0, 3/v1, 5/v2, 7/v3, 9/v4, 11/v5} {
+        \coordinate (\name) at (p\x);
+    }
+
+    \fill[gray!50,opacity=0.7] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+    \draw[thick] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+
+    \foreach \v in {v0,v1,v2,v3,v4,v5} {
+        \fill[black] (\v) circle (2.5pt);
+    }
+    \end{tikzpicture}
+    
+    \caption{Euclidean rythm $\mathcal{E}(6,13)$}
+    \label{fig:euclidean_6_13}
+\end{figure}
+
+
+\end{document}

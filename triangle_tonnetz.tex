@@ -1,0 +1,36 @@
+\documentclass[12pt]{article}
+\usepackage{tikz}
+\begin{document}
+
+
+\begin{tikzpicture}[font=\bfseries\ttfamily]
+    \draw [line width=1.5pt, fill=gray!2]  (0,0) -- ++(4,0) -- ++(120:4) -- cycle;
+    \fill[white] (0,0) circle (0.3);
+    \fill[white] (4,0) circle (0.3);
+    \fill[white] (2,3.46) circle (0.3);
+    \node at (0,0) {la};
+    \node at (4.08,0) {mi};
+    \node at (2,3.46) {do$\sharp$};
+    
+    \node[scale=0.5] at (2,-0.3) {5ª justa};
+    \node[scale=0.5] at (0.3,1.73) {3ª maj};
+    \node[scale=0.5] at (3.7,1.73) {3ª min};
+    \node[scale=0.6] at (2,1.) {Triada (la) mayor};
+
+\end{tikzpicture}
+\begin{tikzpicture}[font=\bfseries\ttfamily]
+    \draw [line width=1.5pt, fill=gray!2]  (0,0) -- ++(4,0) -- ++(-120:4) -- cycle;
+    \fill[white] (0,0) circle (0.3);
+    \fill[white] (4,0) circle (0.3);
+    \fill[white] (2,-3.46) circle (0.3);
+    \node at (0,0) {do};
+    \node at (4.08,0) {sol};
+    \node at (2,-3.46) {mi$\flat$};
+    
+    \node[scale=0.5] at (2,0.3) {5ª justa};
+    \node[scale=0.5] at (0.3,-1.73) {3ª min};
+    \node[scale=0.5] at (3.7,-1.73) {3ª maj};
+    \node[scale=0.6] at (2,-1.) {Triada (do) menor};
+
+\end{tikzpicture}
+\end{document}

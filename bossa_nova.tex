@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{figure}
+    \centering
+    \begin{tikzpicture}[scale=1.5]
+    \def\n{16}
+    \def\radius{2}
+    % Círcle
+    \draw (0,0) circle (\radius);
+    
+    % Punts
+    \foreach \i in {0,...,15} {
+        \coordinate (p\i) at (90-\i*360/\n:\radius);
+        \fill[gray] (p\i) circle (1.5pt);
+        \node[scale=0.7, label={90-\i*360/\n:\i}] at (p\i) {};
+    }
+
+    % Ritme Son
+    \foreach \x/\name in {0/v0, 3/v1, 6/v2, 10/v3, 13/v4} {
+        \coordinate (\name) at (p\x);
+    }
+
+    \fill[gray!50,opacity=0.7] (v0)--(v1)--(v2)--(v3)--(v4)--cycle;
+    \draw[thick] (v0)--(v1)--(v2)--(v3)--(v4)--cycle;
+
+    \foreach \v in {v0,v1,v2,v3,v4} {
+        \fill[black] (\v) circle (2.5pt);
+    }
+    \end{tikzpicture}
+    
+    \caption{Bossa Nova}
+    \label{fig:bossa_nova}
+\end{figure}
+
+
+\end{document}
